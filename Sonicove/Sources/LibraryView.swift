@@ -15,6 +15,7 @@ struct LibraryView: View {
     @State private var localSongs: [Song] = []
     @State private var showsCreateSheet = false
     @State private var activeSheet: LibrarySheet?
+    @State private var showsIntegrations = false
 
     enum LibrarySheet: Identifiable {
         case liked
@@ -49,6 +50,8 @@ struct LibraryView: View {
 
                     platformsSection
 
+                    integrationsEntry
+
                     Color.clear.frame(height: 100)
                 }
                 .padding(.horizontal, 18)
@@ -82,6 +85,9 @@ struct LibraryView: View {
                     }
                 }
             }
+        }
+        .sheet(isPresented: $showsIntegrations) {
+            IntegrationsView()
         }
         .sheet(isPresented: $showsCreateSheet) {
             CreatePlaylistSheet { name in
@@ -200,6 +206,37 @@ struct LibraryView: View {
                     .fill(Theme.card)
             )
         }
+    }
+
+    // MARK: - 接入入口
+
+    private var integrationsEntry: some View {
+        Button {
+            showsIntegrations = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "antenna.radiowaves.left.and.right")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundColor(.white)
+                    .frame(width: 32, height: 32)
+                    .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.accent))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("接入与音源")
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundColor(Theme.primaryText)
+                    Text("账号、洛雪脚本、汽水解析、更新")
+                        .font(.system(size: 11))
+                        .foregroundColor(Theme.tertiaryText)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(Theme.tertiaryText)
+            }
+            .padding(12)
+            .background(RoundedRectangle(cornerRadius: Theme.cornerMedium, style: .continuous).fill(Theme.card))
+        }
+        .buttonStyle(PlainButtonStyle())
     }
 
     // MARK: - 平台

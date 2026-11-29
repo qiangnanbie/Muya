@@ -43,7 +43,8 @@ final class PlayerManager: ObservableObject {
     private let player = AVPlayer()
     private var timeObserver: Any?
     private var endObserver: NSObjectProtocol?
-    private let lastPlayedKey = "muya.last.played"
+    private var hasScrobbled = false
+    private let lastPlayedKey = "sonicove.last.played"
 
     private init() {
         configureAudioSession()
@@ -89,6 +90,10 @@ final class PlayerManager: ObservableObject {
                 }
                 let total = self.duration
                 self.currentTime = seconds
+                if !self.hasScrobbled, seconds >= 30, let song = self.currentSong {
+                    self.hasScrobbled = true
+                    Task { await ScrobbleService.report(song: song, playedSeconds: seconds) }
+                }
                 if total > 0 {
                     self.progress = min(1, max(0, seconds / total))
                 }
@@ -136,6 +141,7 @@ final class PlayerManager: ObservableObject {
 
         lyrics = nil
         lyricFormat = .unknown
+        hasScrobbled = false
         loadLyric(for: song)
 
         let expectedID = song.id
@@ -162,7 +168,10 @@ final class PlayerManager: ObservableObject {
         isLyricLoading = true
         let expectedID = song.id
         Task {
-            let document = try? await provider.lyric(for: song)
+            var document = try? await provider.lyric(for: song)
+            if document == nil || (document?.isEmpty ?? true) {
+                document = await LyricAggregator.fallbackLyric(for: song)
+            }
             await MainActor.run { [weak self] in
                 guard let self, self.currentSong?.id == expectedID else { return }
                 self.lyrics = document

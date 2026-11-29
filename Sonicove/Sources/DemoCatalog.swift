@@ -55,6 +55,7 @@ enum DemoCatalog {
         case .kugou: return "#2A8FF7"
         case .kuwo: return "#FAA31E"
         case .migu: return "#F2478C"
+        case .qishui: return "#FA4B4B"
         case .local: return "#8C8C99"
         }
     }

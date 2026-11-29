@@ -74,6 +74,7 @@ final class ProviderRegistry: ObservableObject {
             NetEaseProvider(),
             QQMusicProvider(),
             KugouProvider(),
+            QishuiProvider(),
             MockProvider(source: .kuwo),
             MockProvider(source: .migu)
         ]

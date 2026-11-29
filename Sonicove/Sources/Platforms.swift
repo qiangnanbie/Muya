@@ -148,6 +148,9 @@ final class NetEaseProvider: MusicProvider {
     }
 
     func resolveStreamURL(for song: Song) async throws -> URL {
+        if await LXResolver.isPreferred(), let custom = await LXResolver.resolveAsync(song: song) {
+            return custom
+        }
         let id = song.sourceID
         let data = try await HTTP.request(
             base + "/api/song/enhance/player/url?id=\(id)&ids=[\(id)]&br=320000",
@@ -260,6 +263,9 @@ final class QQMusicProvider: MusicProvider {
     }
 
     func resolveStreamURL(for song: Song) async throws -> URL {
+        if await LXResolver.isPreferred(), let custom = await LXResolver.resolveAsync(song: song) {
+            return custom
+        }
         // QQ 直链需要 vkey 签名，公开接口常失效，先尝试 128k 外链，再回落合成音。
         let mid = song.sourceID
         let endpoint = "https://u.y.qq.com/cgi-bin/musicu.fcg"
@@ -375,6 +381,9 @@ final class KugouProvider: MusicProvider {
     }
 
     func resolveStreamURL(for song: Song) async throws -> URL {
+        if await LXResolver.isPreferred(), let custom = await LXResolver.resolveAsync(song: song) {
+            return custom
+        }
         let hash = song.sourceID
         let url = "http://m.kugou.com/app/i/getSongInfo.php?cmd=playInfo&hash=\(hash)"
         if let data = try? await HTTP.request(url),

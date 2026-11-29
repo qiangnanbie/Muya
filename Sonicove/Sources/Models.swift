@@ -14,6 +14,7 @@ enum MusicSource: String, Codable, CaseIterable, Identifiable, Hashable {
     case kugou
     case kuwo
     case migu
+    case qishui
     case local
 
     var id: String { rawValue }
@@ -25,6 +26,7 @@ enum MusicSource: String, Codable, CaseIterable, Identifiable, Hashable {
         case .kugou: return "酷狗音乐"
         case .kuwo: return "酷我音乐"
         case .migu: return "咪咕音乐"
+        case .qishui: return "汽水音乐"
         case .local: return "本地音乐"
         }
     }
@@ -36,6 +38,7 @@ enum MusicSource: String, Codable, CaseIterable, Identifiable, Hashable {
         case .kugou: return "酷狗"
         case .kuwo: return "酷我"
         case .migu: return "咪咕"
+        case .qishui: return "汽水"
         case .local: return "本地"
         }
     }
@@ -48,6 +51,7 @@ enum MusicSource: String, Codable, CaseIterable, Identifiable, Hashable {
         case .kugou: return Color(red: 0.16, green: 0.56, blue: 0.98)
         case .kuwo: return Color(red: 0.98, green: 0.64, blue: 0.12)
         case .migu: return Color(red: 0.95, green: 0.28, blue: 0.55)
+        case .qishui: return Color(red: 0.98, green: 0.30, blue: 0.32)
         case .local: return Color(red: 0.55, green: 0.55, blue: 0.60)
         }
     }
@@ -59,6 +63,7 @@ enum MusicSource: String, Codable, CaseIterable, Identifiable, Hashable {
         case .kugou: return "bolt.fill"
         case .kuwo: return "waveform"
         case .migu: return "sparkles"
+        case .qishui: return "drop.fill"
         case .local: return "iphone"
         }
     }
