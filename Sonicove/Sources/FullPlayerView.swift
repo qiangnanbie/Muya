@@ -136,9 +136,7 @@ struct FullPlayerView: View {
             Button {
                 showsQueue = true
             } label: {
-                Image(systemName: "list.bullet")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(Theme.primaryText)
+                LucideIcon(name: "list-music", size: 19, color: Theme.primaryText)
                     .frame(width: 38, height: 38)
                     .background(Circle().fill(Color.white.opacity(0.10)))
             }
@@ -163,9 +161,8 @@ struct FullPlayerView: View {
             Button {
                 library.toggleLike(song)
             } label: {
-                Image(systemName: library.isLiked(song) ? "heart.fill" : "heart")
-                    .font(.system(size: 19, weight: .medium))
-                    .foregroundColor(library.isLiked(song) ? Theme.accent : Theme.secondaryText)
+                LucideIcon(name: library.isLiked(song) ? "heart-filled" : "heart", size: 20,
+                           color: library.isLiked(song) ? Theme.accent : Theme.secondaryText)
                     .frame(width: 36, height: 36)
             }
             Button {} label: {
@@ -231,9 +228,7 @@ struct FullPlayerView: View {
             Button {
                 player.previous()
             } label: {
-                Image(systemName: "backward.fill")
-                    .font(.system(size: 26, weight: .medium))
-                    .foregroundColor(Theme.primaryText)
+                LucideIcon(name: "skip-back", size: 30, color: Theme.primaryText)
                     .frame(maxWidth: .infinity)
             }
 
@@ -245,9 +240,7 @@ struct FullPlayerView: View {
                         ProgressView().tint(.white)
                             .frame(width: 62, height: 62)
                     } else {
-                        Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                            .font(.system(size: 30, weight: .semibold))
-                            .foregroundColor(.black.opacity(0.85))
+                        LucideIcon(name: player.isPlaying ? "pause" : "play", size: 30, lineWidth: 2.6, color: .black.opacity(0.88))
                             .frame(width: 62, height: 62)
                             .background(Circle().fill(Color.white))
                     }
@@ -258,9 +251,7 @@ struct FullPlayerView: View {
             Button {
                 player.next()
             } label: {
-                Image(systemName: "forward.fill")
-                    .font(.system(size: 26, weight: .medium))
-                    .foregroundColor(Theme.primaryText)
+                LucideIcon(name: "skip-forward", size: 30, color: Theme.primaryText)
                     .frame(maxWidth: .infinity)
             }
         }
@@ -274,9 +265,8 @@ struct FullPlayerView: View {
             Button {
                 player.toggleShuffle()
             } label: {
-                Image(systemName: "shuffle")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(player.isShuffling ? Theme.accent : Theme.secondaryText)
+                LucideIcon(name: "shuffle", size: 18,
+                           color: player.isShuffling ? Theme.accent : Theme.secondaryText)
             }
 
             HStack(spacing: 6) {
@@ -293,9 +283,8 @@ struct FullPlayerView: View {
             Button {
                 player.cycleRepeat()
             } label: {
-                Image(systemName: repeatIconName)
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(player.repeatMode == .off ? Theme.secondaryText : Theme.accent)
+                LucideIcon(name: repeatIconName, size: 18,
+                           color: player.repeatMode == .off ? Theme.secondaryText : Theme.accent)
             }
         }
         .buttonStyle(PlainButtonStyle())
@@ -304,7 +293,7 @@ struct FullPlayerView: View {
     private var repeatIconName: String {
         switch player.repeatMode {
         case .off, .all: return "repeat"
-        case .one: return "repeat.1"
+        case .one: return "repeat-1"
         }
     }
 }

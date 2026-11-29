@@ -17,6 +17,9 @@ struct IntegrationsView: View {
 
     @State private var showsAccounts = false
     @State private var showsImport = false
+    @State private var showsQishuiLogin = false
+    @State private var showsNeteaseLogin = false
+    @State private var showsQQLibrary = false
     @State private var importText = ""
     @State private var shareText = ""
     @State private var updateInfo: UpdateChecker.Release?
@@ -29,6 +32,8 @@ struct IntegrationsView: View {
                     accountCard
                     sourceCard
                     qishuiCard
+                    qqCard
+                    kugouCard
                     aboutCard
                     Color.clear.frame(height: 40)
                 }
@@ -46,6 +51,25 @@ struct IntegrationsView: View {
         .preferredColorScheme(.dark)
         .sheet(isPresented: $showsAccounts) {
             AccountEditorView(account: account)
+        }
+        .sheet(isPresented: $showsQishuiLogin) {
+            LoginSheet(
+                title: "汽水音乐登录",
+                url: URL(string: "https://qishui.douyin.com/")!,
+                cookiePattern: "",
+                onFinish: { cookie in account.qishuiToken = cookie }
+            )
+        }
+        .sheet(isPresented: $showsNeteaseLogin) {
+            LoginSheet(
+                title: "网易云登录",
+                url: URL(string: "https://music.163.com/")!,
+                cookiePattern: "MUSIC_U",
+                onFinish: { cookie in account.neteaseCookie = cookie }
+            )
+        }
+        .sheet(isPresented: $showsQQLibrary) {
+            QQLibraryView()
         }
         .sheet(isPresented: $showsImport) {
             ImportScriptSheet(text: $importText) {
@@ -66,6 +90,18 @@ struct IntegrationsView: View {
                 accountRow(name: "QQ 音乐", enabled: account.hasQQ)
                 accountRow(name: "酷狗音乐", enabled: account.hasKugou)
                 accountRow(name: "汽水音乐", enabled: account.hasQishui)
+                Button {
+                    showsNeteaseLogin = true
+                } label: {
+                    Text("网页登录网易云")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(Theme.primaryText)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.cardElevated))
+                }
+                .buttonStyle(PlainButtonStyle())
+
                 Button {
                     showsAccounts = true
                 } label: {
@@ -167,6 +203,19 @@ struct IntegrationsView: View {
     private var qishuiCard: some View {
         card(title: "汽水音乐", subtitle: "粘贴分享文案或链接即可解析") {
             VStack(alignment: .leading, spacing: 10) {
+
+                Button {
+                    showsQishuiLogin = true
+                } label: {
+                    Text("网页登录（含二次验证）")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundColor(Theme.primaryText)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 9)
+                        .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.cardElevated))
+                }
+                .buttonStyle(PlainButtonStyle())
+
                 TextField("https://qishui.douyin.com/... 或分享文案", text: $shareText)
                     .font(.system(size: 13))
                     .foregroundColor(Theme.primaryText)
@@ -211,6 +260,37 @@ struct IntegrationsView: View {
                     .padding(.vertical, 3)
                 }
             }
+        }
+    }
+
+    // MARK: - QQ 音乐
+
+    private var qqCard: some View {
+        card(title: "QQ 音乐", subtitle: "收藏、歌单、会员身份（需 Cookie + g_tk）") {
+            VStack(alignment: .leading, spacing: 10) {
+                Button {
+                    showsQQLibrary = true
+                } label: {
+                    Text("打开我的 QQ 音乐库")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(Capsule().fill(Theme.accent))
+                }
+                .buttonStyle(PlainButtonStyle())
+                Text(account.hasQQ ? "已填写 Cookie，可直接读取收藏与歌单" : "先到「管理账号」填入 y.qq.com 的 Cookie")
+                    .font(.system(size: 11))
+                    .foregroundColor(Theme.tertiaryText)
+            }
+        }
+    }
+
+    // MARK: - 酷狗
+
+    private var kugouCard: some View {
+        card(title: "酷狗音乐", subtitle: "歌单 / 云盘 / 历史 / 会员") {
+            KugouLibrarySection()
         }
     }
 

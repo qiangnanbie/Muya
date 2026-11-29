@@ -50,9 +50,8 @@ struct PlaybackBar: View {
                                 .tint(Theme.secondaryText)
                                 .frame(width: 30, height: 30)
                         } else {
-                            Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                                .font(.system(size: 20, weight: .semibold))
-                                .foregroundColor(Theme.primaryText)
+                            LucideIcon(name: player.isPlaying ? "pause" : "play", size: 22,
+                                       lineWidth: 2.4, color: Theme.primaryText)
                                 .frame(width: 30, height: 30)
                         }
                     }
@@ -61,9 +60,7 @@ struct PlaybackBar: View {
                     Button {
                         player.next()
                     } label: {
-                        Image(systemName: "forward.fill")
-                            .font(.system(size: 17, weight: .semibold))
-                            .foregroundColor(Theme.primaryText)
+                        LucideIcon(name: "skip-forward", size: 20, color: Theme.primaryText)
                             .frame(width: 30, height: 30)
                     }
                     .buttonStyle(PlainButtonStyle())

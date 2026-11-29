@@ -93,6 +93,9 @@ final class PlayerManager: ObservableObject {
                 if !self.hasScrobbled, seconds >= 30, let song = self.currentSong {
                     self.hasScrobbled = true
                     Task { await ScrobbleService.report(song: song, playedSeconds: seconds) }
+                    if song.source == .qishui {
+                        Task { await QishuiReporter.report(song: song, playedSeconds: seconds) }
+                    }
                 }
                 if total > 0 {
                     self.progress = min(1, max(0, seconds / total))
