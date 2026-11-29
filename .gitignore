@@ -5,3 +5,4 @@ version.txt
 build.txt
 *.ipa
 Payload/
+*.zip
