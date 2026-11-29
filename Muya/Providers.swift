@@ -248,7 +248,7 @@ final class MockProvider: MusicProvider {
 
     func resolveStreamURL(for song: Song) async throws -> URL {
         // 演示曲目走本地合成音；真实平台在这里请求签名接口。
-        return try DemoAudio.shared.url(forFrequency: DemoAudio.frequency(for: song.id))
+        return try DemoAudio.shared.url(forFrequency: DemoAudio.shared.frequency(for: song.id))
     }
 }
 
