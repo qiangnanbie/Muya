@@ -1,4 +1,4 @@
-name: Muya
+name: Sonicove
 
 options:
   deploymentTarget:
@@ -13,27 +13,27 @@ settings:
     SWIFT_STRICT_CONCURRENCY: minimal
 
 targets:
-  Muya:
+  Sonicove:
     type: application
     platform: iOS
     sources:
-      - path: Muya
-        excludes:
-          - "Info.plist"
+      - path: Sonicove/Sources
+      - path: Sonicove/Assets.xcassets
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.muya.player
-        PRODUCT_NAME: Muya
-        MARKETING_VERSION: "0.1.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.sonicove.app
+        PRODUCT_NAME: Sonicove
+        MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "1"
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
         GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     info:
-      path: Muya/Info.plist
+      path: Sonicove/Info.plist
       properties:
-        CFBundleDisplayName: Muya
-        CFBundleName: Muya
+        CFBundleDisplayName: Sonicove
+        CFBundleName: Sonicove
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
@@ -57,10 +57,10 @@ targets:
           NSAllowsArbitraryLoads: true
         ITSAppUsesNonExemptEncryption: false
 schemes:
-  Muya:
+  Sonicove:
     build:
       targets:
-        Muya: all
+        Sonicove: all
     run:
       config: Debug
     archive:

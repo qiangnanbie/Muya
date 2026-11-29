@@ -47,8 +47,8 @@ jobs:
           echo "VERSION_LABEL=$VER" >> "$GITHUB_ENV"
           echo "VERSION_TAG=v$VER" >> "$GITHUB_ENV"
           xcodebuild \
-            -project Muya.xcodeproj \
-            -scheme Muya \
+            -project Sonicove.xcodeproj \
+            -scheme Sonicove \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
@@ -61,23 +61,23 @@ jobs:
 
       - name: Verify version in built app
         run: |
-          plutil -p build/Build/Products/Release-iphoneos/Muya.app/Info.plist \
+          plutil -p build/Build/Products/Release-iphoneos/Sonicove.app/Info.plist \
             | grep -E "CFBundleShortVersionString|CFBundleVersion|CFBundleIdentifier"
 
       - name: Package IPA
         run: |
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/Muya.app Payload/
-          zip -qry Muya-unsigned.ipa Payload
-          unzip -t Muya-unsigned.ipa
-          test -f Payload/Muya.app/Info.plist
-          test -x Payload/Muya.app/Muya
+          cp -R build/Build/Products/Release-iphoneos/Sonicove.app Payload/
+          zip -qry Sonicove-unsigned.ipa Payload
+          unzip -t Sonicove-unsigned.ipa
+          test -f Payload/Sonicove.app/Info.plist
+          test -x Payload/Sonicove.app/Sonicove
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Muya-unsigned-ipa
-          path: Muya-unsigned.ipa
+          name: Sonicove-unsigned-ipa
+          path: Sonicove-unsigned.ipa
 
       - name: Publish Release
         if: success() && (github.event_name != 'workflow_dispatch' || github.event.inputs.publish_release == 'true')
@@ -86,9 +86,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: ${{ env.VERSION_TAG }}
-          name: Muya ${{ env.VERSION_LABEL }}
-          body: 聚合音乐播放器（Apple Music 风格 UI）测试构建。
-          files: Muya-unsigned.ipa
+          name: Sonicove ${{ env.VERSION_LABEL }}
+          body: 聚合音乐播放器（Apple Music 风格 UI）构建。
+          files: Sonicove-unsigned.ipa
           update_release_body: true
           update_release_name: true
           update_release_assets: true

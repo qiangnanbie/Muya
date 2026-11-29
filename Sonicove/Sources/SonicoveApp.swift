@@ -1,6 +1,6 @@
 //
-//  MuyaApp.swift
-//  Muya
+//  SonicoveApp.swift
+//  Sonicove
 //
 //  聚合音乐播放器 —— Apple Music 风格的 SwiftUI 前端。
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct MuyaApp: App {
+struct SonicoveApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()

@@ -1,6 +1,6 @@
 //
 //  SongRow.swift
-//  Muya
+//  Sonicove
 //
 //  Apple Music 风格曲目行：小封面 + 标题/艺人 + 右侧时长 + 更多按钮。
 //

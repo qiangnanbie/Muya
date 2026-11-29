@@ -1,6 +1,6 @@
 //
 //  Providers.swift
-//  Muya
+//  Sonicove
 //
 //  聚合层。所有平台都实现同一个 `MusicProvider` 协议，
 //  播放器只认 `resolveStreamURL(for:)`，不关心曲目来自哪个平台。
@@ -22,6 +22,12 @@ protocol MusicProvider: AnyObject {
     func search(keyword: String, page: Int) async throws -> SearchResult
     /// 取可播放的音频地址。局域网/本地曲目直接返回本地文件 URL。
     func resolveStreamURL(for song: Song) async throws -> URL
+    /// 取逐字歌词，平台不支持时返回 nil。
+    func lyric(for song: Song) async throws -> LyricDocument?
+}
+
+extension MusicProvider {
+    func lyric(for song: Song) async throws -> LyricDocument? { nil }
 }
 
 struct SearchResult {
@@ -65,9 +71,9 @@ final class ProviderRegistry: ObservableObject {
         let restored = Set(saved.compactMap(MusicSource.init(rawValue:)))
 
         var list: [MusicProvider] = [
-            MockProvider(source: .netease),
-            MockProvider(source: .qq),
-            MockProvider(source: .kugou),
+            NetEaseProvider(),
+            QQMusicProvider(),
+            KugouProvider(),
             MockProvider(source: .kuwo),
             MockProvider(source: .migu)
         ]

@@ -1,6 +1,6 @@
 //
 //  FullPlayerView.swift
-//  Muya
+//  Sonicove
 //
 //  全屏播放页：大封面 + 进度条 + 控制按钮 + 音量 + 更多操作（Apple Music 布局）。
 //
@@ -14,6 +14,7 @@ struct FullPlayerView: View {
     @State private var isDragging = false
     @State private var dragValue: Double = 0
     @State private var showsQueue = false
+    @State private var showsLyrics = false
 
     var body: some View {
         ZStack {
@@ -64,12 +65,20 @@ struct FullPlayerView: View {
 
             Spacer(minLength: 8)
 
-            ArtworkView(url: song.artworkURL, seed: song.id, corner: 10, showsShadow: true)
-                .aspectRatio(1, contentMode: .fit)
-                .frame(maxWidth: 340)
-                .padding(.horizontal, 26)
-                .scaleEffect(player.isPlaying ? 1 : 0.94)
-                .animation(.spring(response: 0.5, dampingFraction: 0.8), value: player.isPlaying)
+            ZStack {
+                if showsLyrics {
+                    LyricPlayerView()
+                        .transition(.opacity)
+                } else {
+                    ArtworkView(url: song.artworkURL, seed: song.id, corner: 10, showsShadow: true)
+                        .aspectRatio(1, contentMode: .fit)
+                        .frame(maxWidth: 340)
+                        .scaleEffect(player.isPlaying ? 1 : 0.94)
+                        .animation(.spring(response: 0.5, dampingFraction: 0.8), value: player.isPlaying)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, showsLyrics ? 0 : 26)
 
             Spacer(minLength: 8)
 
@@ -123,6 +132,7 @@ struct FullPlayerView: View {
                     .foregroundColor(Theme.primaryText)
             }
             Spacer()
+            LyricToggleButton(showsLyrics: $showsLyrics)
             Button {
                 showsQueue = true
             } label: {

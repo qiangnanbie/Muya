@@ -1,6 +1,6 @@
 //
 //  DemoCatalog.swift
-//  Muya
+//  Sonicove
 //
 //  内置演示曲库：离线也能把 UI 跑满。接入真实接口后可以整体删掉。
 //

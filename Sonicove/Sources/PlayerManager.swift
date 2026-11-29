@@ -1,6 +1,6 @@
 //
 //  PlayerManager.swift
-//  Muya
+//  Sonicove
 //
 //  全局播放器：AVPlayer + 队列 + 后台播放 + 上一首/下一首 + 进度回写。
 //
@@ -26,6 +26,10 @@ final class PlayerManager: ObservableObject {
     @Published var progress: Double = 0          // 0...1
     @Published var currentTime: Double = 0       // 秒
     @Published var duration: Double = 0          // 秒
+
+    @Published private(set) var lyrics: LyricDocument?
+    @Published private(set) var lyricFormat: LyricFormat = .unknown
+    @Published private(set) var isLyricLoading = false
 
     @Published var isShuffling: Bool = false
     @Published var repeatMode: RepeatMode = .off
@@ -130,6 +134,10 @@ final class PlayerManager: ObservableObject {
         UserDefaults.standard.set(song.id, forKey: lastPlayedKey)
         updateNowPlayingInfo()
 
+        lyrics = nil
+        lyricFormat = .unknown
+        loadLyric(for: song)
+
         let expectedID = song.id
         Task {
             do {
@@ -147,6 +155,27 @@ final class PlayerManager: ObservableObject {
                 }
             }
         }
+    }
+
+    private func loadLyric(for song: Song) {
+        guard let provider = ProviderRegistry.shared.provider(for: song.source) else { return }
+        isLyricLoading = true
+        let expectedID = song.id
+        Task {
+            let document = try? await provider.lyric(for: song)
+            await MainActor.run { [weak self] in
+                guard let self, self.currentSong?.id == expectedID else { return }
+                self.lyrics = document
+                self.lyricFormat = Self.detectFormat(document)
+                self.isLyricLoading = false
+            }
+        }
+    }
+
+    private static func detectFormat(_ document: LyricDocument?) -> LyricFormat {
+        guard let document, !document.lines.isEmpty else { return .unknown }
+        if document.lines.contains(where: { !$0.words.isEmpty }) { return .enhancedLRC }
+        return .lrc
     }
 
     private func attach(url: URL) {

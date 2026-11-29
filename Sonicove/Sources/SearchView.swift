@@ -1,6 +1,6 @@
 //
 //  SearchView.swift
-//  Muya
+//  Sonicove
 //
 //  聚合搜索：一个关键词同时打所有已启用平台，结果按平台分组。
 //

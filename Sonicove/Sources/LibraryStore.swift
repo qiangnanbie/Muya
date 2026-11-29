@@ -1,6 +1,6 @@
 //
 //  LibraryStore.swift
-//  Muya
+//  Sonicove
 //
 //  资料库：收藏歌曲 / 自建歌单 / 最近播放，持久化到 UserDefaults。
 //

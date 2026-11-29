@@ -1,6 +1,6 @@
 //
 //  LibraryView.swift
-//  Muya
+//  Sonicove
 //
 //  资料库：最近播放 / 喜欢的歌曲 / 我的歌单 / 本地文件 / 音乐平台开关。
 //

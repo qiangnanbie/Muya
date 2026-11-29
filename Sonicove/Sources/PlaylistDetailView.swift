@@ -1,6 +1,6 @@
 //
 //  PlaylistDetailView.swift
-//  Muya
+//  Sonicove
 //
 //  歌单 / 专辑详情：顶部大封面（随滚动缩小成导航标题）+ 曲目列表。
 //

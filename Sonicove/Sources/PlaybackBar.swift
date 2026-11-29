@@ -1,6 +1,6 @@
 //
 //  PlaybackBar.swift
-//  Muya
+//  Sonicove
 //
 //  底部常驻迷你播放条：封面 + 标题 + 播放/下一首 + 进度细线。
 //

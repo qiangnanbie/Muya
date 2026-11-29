@@ -1,6 +1,6 @@
 //
 //  ArtworkView.swift
-//  Muya
+//  Sonicove
 //
 //  封面组件：异步加载 + 渐变占位 + 圆角 + 可选阴影。
 //

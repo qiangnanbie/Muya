@@ -1,6 +1,6 @@
 //
 //  Theme.swift
-//  Muya
+//  Sonicove
 //
 //  Apple Music 视觉体系：纯黑背景、超大圆角封面、红色强调色、
 //  行间无分隔线的大标题列表。

@@ -1,6 +1,6 @@
 //
 //  HomeView.swift
-//  Muya
+//  Sonicove
 //
 //  Apple Music 首页：大标题 + 横滑卡片流 + 最近播放。
 //
