@@ -62,7 +62,7 @@ enum LyricAggregator {
                   let candidate = result.songs.first(where: {
                       $0.title.localizedCaseInsensitiveContains(song.title)
                   }) else { continue }
-            if let doc = try? await provider.lyric(for: candidate), let doc, !doc.isEmpty {
+            if let doc = try? await provider.lyric(for: candidate), !doc.isEmpty {
                 return doc
             }
         }

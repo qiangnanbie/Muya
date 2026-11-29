@@ -160,7 +160,7 @@ final class LXScriptHost {
 
     private func installBridges() {
         let send: @convention(block) (String, JSValue) -> Void = { [weak self] _, value in
-            self?.lastSend = value?.toObject()
+            self?.lastSend = value.toObject()
         }
         context.setObject(send, forKeyedSubscript: "__lx_send" as NSString)
 
